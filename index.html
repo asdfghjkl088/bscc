@@ -1113,7 +1113,7 @@
       var res = await fetch("feed.json?t=" + Math.floor(Date.now() / 60000), { cache: "no-cache" });
       if (res.ok){
         var d = await res.json();
-        if (d && d.posts && d.posts.length){
+        if (d && (d.cats && d.cats.length || d.posts && d.posts.length)){
           applySnapshot(d);
           save();
           return true;
