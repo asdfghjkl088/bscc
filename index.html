@@ -1584,8 +1584,9 @@
         return '<button class="chip' + (state.currentCat === c.slug ? " on" : "") + '" data-cat="' + esc(c.slug) + '">' + (c.emoji || "") + " " + esc(c.name) + "</button>";
       }).join("");
 
+    var pref = state.cats.find(function(c){ return c.name === "帖子-论坛" || /帖子/.test(c.name); }) || state.cats[0];
     sel.innerHTML = state.cats.map(function(c){
-      return '<option value="' + esc(c.id) + '">' + esc(c.name) + "</option>";
+      return '<option value="' + esc(c.id) + '"' + (pref && c.id === pref.id ? " selected" : "") + '>' + esc(c.name) + "</option>";
     }).join("");
 
     list.querySelectorAll("[data-cat]").forEach(function(el){
@@ -2019,7 +2020,7 @@
       var extra = extraParts.join("\n");
       var catId = $("postCategory").value;
       if (!catId){
-        var general = state.cats.find(function(c){ return /general|ideas|show/i.test(c.slug); }) || state.cats[0];
+        var general = state.cats.find(function(c){ return c.name === "帖子-论坛" || /帖子/.test(c.name); }) || state.cats.find(function(c){ return /general|ideas|show/i.test(c.slug); }) || state.cats[0];
         catId = general ? general.id : "";
       }
       if (!catId) throw new Error("仓库没有可用的讨论分类");
